@@ -1,0 +1,27 @@
+{
+  "./assets/facade_maison.png": {
+    "label": "Façade de la maison",
+    "debug": true,
+    "initialRotation": { "theta": 2.76, "phi": 1.32 },
+    "hotspots": [
+      {
+        "id": "porte_entree",
+        "zone": {
+          "point1": { "x": 0.5, "y": 0.75, "z": -0.42 },
+          "point2": { "x": 0.69,  "y": 0.70, "z": 0.106 },
+          "point3": { "x": 0.90,  "y": -0.40, "z": 0.13 },
+          "point4": { "x": 0.68, "y": -0.43, "z": -0.58 }
+        },
+        "label": "Porte d'entrée",
+        "destination": "./assets/porche.png"
+      }
+    ]
+  },
+  "./assets/porche.png": {
+    "label": "Porche",
+    "debug": true,
+    "initialRotation": { "theta": 2.76, "phi": 1.32 },
+    "hotspots": [
+    ]
+  }
+}

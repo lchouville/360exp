@@ -1,65 +1,63 @@
-// js/main.js (Mis à jour pour utiliser la nouvelle version de viewer.js)
+// main.js
 
-import * as THREE from '../lib/three.module.js';
-window.THREE = THREE;
-import { OrbitControls } from '../lib/OrbitControls.js';
-import { initViewer360 } from './js/viewer.js'; // Assurez-vous que le nom du fichier est correct
-import { SceneData } from './js/navigation.js'; // Importation des données de navigation
+import * as THREE from './lib/three.module.js';
+import { OrbitControls } from './lib/OrbitControls.js';
+import { initViewer } from './js/viewer.js';
 
-let currentViewerCleanup = null;
+fetch('./data/house.json')
+    .then(res => res.json())
+    .then(SceneData => {
+        const container = document.getElementById('container3D');
+        if (!container) return console.error("Conteneur #container3D introuvable");
 
-document.addEventListener('DOMContentLoaded', () => {
-    console.log("Application 360° démarrée avec navigation et interaction.");
+        let currentImage = Object.keys(SceneData)[0];
+        let viewer = null;
 
-    const container3D = document.getElementById('container3D');
-    if (!container3D) {
-        console.error("Élément #container3D introuvable dans le DOM.");
-        return;
-    }
+        function loadScene(imagePath) {
+            const sceneConfig = SceneData[imagePath];
+            if (!sceneConfig) {
+                console.error("Scène non trouvée :", imagePath);
+                return;
+            }
 
-    const initialImagePath = './assets/facade_maison.png'; // Image de départ
+            if (viewer) {
+                // Nettoyage optionnel (non implémenté ici, mais safe)
+            }
 
-    const handlePointClick = (x, y, z) => {
-        console.log(`Clic sur la sphère : x=${x.toFixed(2)}, y=${y.toFixed(2)}, z=${z.toFixed(2)}`);
-    };
+            viewer = initViewer(container, imagePath, THREE, OrbitControls, (dest) => {
+                if (SceneData[dest]) {
+                    console.log("Navigation vers :", dest);
+                    currentImage = dest;
+                    loadScene(dest);
+                } else {
+                    console.warn("Scène de destination non trouvée :", dest);
+                }
+            });
 
-    const handleNavigate = (newImagePath) => {
-        console.log("Chargement de la nouvelle image:", newImagePath);
+            // Mettre à jour les hotspots (en 3D)
+            if (sceneConfig.hotspots) {
+                const handlePointClick = (clickData) => {
+                    console.log("Clic sur la sphère (hors hotspot) :", clickData);
+                };
 
-        if (!SceneData[newImagePath]) {
-             console.error(`Données de scène non trouvées pour : ${newImagePath}`);
-             return;
+                viewer.updateHotspots(
+                    sceneConfig.hotspots,
+                    sceneConfig.debug || false,
+                    handlePointClick,
+                    SceneData,
+                    imagePath
+                );
+            }
+
+            // Rotation initiale
+            if (sceneConfig.initialRotation) {
+                viewer.setInitialRotation(
+                    sceneConfig.initialRotation.theta,
+                    sceneConfig.initialRotation.phi
+                );
+            }
         }
 
-        if (currentViewerCleanup && typeof currentViewerCleanup === 'function') {
-            currentViewerCleanup();
-        }
-
-        const newSceneInfo = SceneData[newImagePath];
-
-        currentViewerCleanup = initViewer360(
-            container3D,
-            newImagePath,
-            THREE,
-            OrbitControls,
-            handlePointClick,
-            newSceneInfo.hotspots, // Passe les hotspots spécifiques
-            handleNavigate // Passe la fonction de navigation
-        ).cleanupScene;
-    };
-
-    const initialSceneInfo = SceneData[initialImagePath];
-    if (initialSceneInfo) {
-        currentViewerCleanup = initViewer360(
-            container3D,
-            initialImagePath,
-            THREE,
-            OrbitControls,
-            handlePointClick,
-            initialSceneInfo.hotspots, // Passe les hotspots initiaux
-            handleNavigate
-        ).cleanupScene;
-    } else {
-        console.error(`Données de scène non trouvées pour l'image initiale : ${initialImagePath}`);
-    }
-});
+        loadScene(currentImage);
+    })
+    .catch(err => console.error("Erreur chargement house.json :", err));

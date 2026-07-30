@@ -1,0 +1,39 @@
+/* styles.css */
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#container3D {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background-color: #000;
+}
+
+.hotspot-overlay {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5); /* Gris semi-transparent */
+    border: 2px solid #ffffff; /* Bord blanc */
+    border-radius: 4px; /* Coins arrondis */
+    color: white; /* Texte blanc */
+    font-size: 12px;
+    padding: 4px 8px;
+    pointer-events: none; /* Par défaut, ne reçoit pas les clics */
+    display: block; /* Affiché mais invisible si hors de la sphère */
+    opacity: 0.5; /* Opacité normale */
+    transition: opacity 0.2s ease, background-color 0.2s ease; /* Transition fluide */
+    box-sizing: border-box; /* Inclus padding dans la taille */
+    text-align: center;
+    line-height: 1.2;
+    z-index: 10; /* Devant le canvas */
+}
+
+.hotspot-overlay:hover {
+    opacity: 0.8; /* Légère augmentation au survol */
+    background: rgba(0, 0, 0, 0.6); /* Fond un peu plus opaque */
+    pointer-events: auto; /* Devient cliquable au survol */
+    cursor: pointer;
+}
