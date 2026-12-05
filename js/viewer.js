@@ -26,7 +26,6 @@ export function initViewer(container, imagePath, THREE, OrbitControls, onNavigat
     const mouse = new THREE.Vector2();
     let hotspotPlanes = [];
     let sphereMesh, frameId;
-    let debug = false;
     let destroyed = false;
     let downX = 0, downY = 0, pinch = 0;
 
@@ -59,16 +58,9 @@ export function initViewer(container, imagePath, THREE, OrbitControls, onNavigat
             .map(p => new THREE.Vector3(p.x, p.y, p.z));
     }
 
-    // debug : contour des zones, et coordonnées des clics dans la console
-    function setHotspots(hotspots, isDebug = false) {
-        debug = isDebug;
+    function setHotspots(hotspots) {
         hotspotPlanes = hotspots.map(createHotspotPlane);
         scene.add(...hotspotPlanes);
-        if (!debug) return;
-        for (const hs of hotspots) {
-            const outline = new THREE.BufferGeometry().setFromPoints(corners(hs));
-            scene.add(new THREE.LineLoop(outline, new THREE.LineBasicMaterial({ color: 0x00ff00 })));
-        }
     }
 
     function hotspotAt(event) {
@@ -94,8 +86,7 @@ export function initViewer(container, imagePath, THREE, OrbitControls, onNavigat
         // un glissé pour tourner la vue n'est pas un clic
         if (Math.hypot(event.clientX - downX, event.clientY - downY) > 10) return;
         const hs = hotspotAt(event);
-        if (hs) return onNavigate(hs.destination);
-        if (debug && sphereMesh) console.log('Point cliqué :', raycaster.intersectObject(sphereMesh)[0]?.point);
+        if (hs) onNavigate(hs.destination);
     }
 
     function zoom(delta) {

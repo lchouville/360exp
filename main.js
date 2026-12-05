@@ -16,7 +16,7 @@ fetch('./data/house.json')
 
             viewer?.destroy();
             viewer = initViewer(container, imagePath, THREE, OrbitControls, dest => loadScene(dest, imagePath));
-            viewer.setHotspots(config.hotspots ?? [], config.debug);
+            viewer.setHotspots(config.hotspots ?? []);
 
             // on arrive dos au passage qui ramène d'où l'on vient
             const back = config.hotspots?.find(h => h.destination === from);

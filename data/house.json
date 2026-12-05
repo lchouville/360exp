@@ -1,7 +1,6 @@
 {
   "./assets/facade_maison.png": {
     "label": "Façade de la maison",
-    "debug": false,
     "initialRotation": {
       "theta": 0.311,
       "phi": 1.571
@@ -38,7 +37,6 @@
   },
   "./assets/porche.png": {
     "label": "Porche",
-    "debug": false,
     "initialRotation": {
       "theta": 3.4,
       "phi": 1.571
@@ -102,7 +100,6 @@
   },
   "./assets/Entree.png": {
     "label": "Entrée",
-    "debug": false,
     "initialRotation": {
       "theta": -0.121,
       "phi": 1.571
@@ -220,7 +217,6 @@
   },
   "./assets/Cours.png": {
     "label": "Cour",
-    "debug": false,
     "initialRotation": {
       "theta": 1.648,
       "phi": 1.571
@@ -257,7 +253,6 @@
   },
   "./assets/Salle a manger.png": {
     "label": "Salle à manger",
-    "debug": false,
     "initialRotation": {
       "theta": 1.864,
       "phi": 1.571
@@ -321,7 +316,6 @@
   },
   "./assets/Cuisine.png": {
     "label": "Cuisine",
-    "debug": false,
     "initialRotation": {
       "theta": 1.946,
       "phi": 1.571
@@ -385,7 +379,6 @@
   },
   "./assets/Couloir du bas.png": {
     "label": "Couloir du bas",
-    "debug": false,
     "initialRotation": {
       "theta": 1.745,
       "phi": 1.571
@@ -476,7 +469,6 @@
   },
   "./assets/Salon.png": {
     "label": "Salon",
-    "debug": false,
     "initialRotation": {
       "theta": 1.634,
       "phi": 1.571
@@ -540,7 +532,6 @@
   },
   "./assets/Couloir du haut.png": {
     "label": "Couloir du haut",
-    "debug": false,
     "initialRotation": {
       "theta": 0.009,
       "phi": 1.571
@@ -658,7 +649,6 @@
   },
   "./assets/Chambre 1.png": {
     "label": "Chambre 1",
-    "debug": false,
     "initialRotation": {
       "theta": 4.756,
       "phi": 1.571
@@ -722,7 +712,6 @@
   },
   "./assets/Chambre 2.png": {
     "label": "Chambre 2",
-    "debug": false,
     "initialRotation": {
       "theta": 2.043,
       "phi": 1.571
@@ -759,7 +748,6 @@
   },
   "./assets/Salle de bain chambre 1.png": {
     "label": "Salle de bain chambre 1",
-    "debug": false,
     "initialRotation": {
       "theta": 4.667,
       "phi": 1.571
@@ -796,7 +784,6 @@
   },
   "./assets/Salle de bain chambre 2.png": {
     "label": "Salle de bain chambre 2",
-    "debug": false,
     "initialRotation": {
       "theta": 1.174,
       "phi": 1.571
