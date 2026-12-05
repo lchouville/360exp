@@ -1,199 +1,170 @@
 // js/viewer.js
 
-export function initViewer(container, imagePath, THREE_LIB, OrbitControls_LIB, onNavigate) {
-    let scene, camera, renderer, controls, raycaster, mouse;
-    let sphereMesh;
+export function initViewer(container, imagePath, THREE, OrbitControls, onNavigate) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.001, 10);
+    const fitFov = () => camera.aspect < 1 ? 90 : 75; // champ élargi en portrait
+    camera.fov = fitFov();
+    camera.updateProjectionMatrix();
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    container.appendChild(renderer.domElement);
 
-    // --- Éléments locaux ---
-    let hotspotPlanes = []; // meshes 3D des hotspots
-    let debugGroup = null;
-    let currentHotspots = [];
-    let onPointClickCallback = null;
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.95;
+    // caméra quasi au centre de la sphère ; le zoom passe par le fov
+    controls.minDistance = controls.maxDistance = 0.01;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.rotateSpeed = -0.4;
+    controls.minPolarAngle = Math.PI / 4;
+    controls.maxPolarAngle = (Math.PI * 3) / 4;
 
-    function init() {
-        scene = new THREE_LIB.Scene();
-        camera = new THREE_LIB.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
-        camera.position.set(0, 0, 0);
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let hotspotPlanes = [];
+    let sphereMesh, frameId;
+    let debug = false;
+    let destroyed = false;
+    let downX = 0, downY = 0, pinch = 0;
 
-        renderer = new THREE_LIB.WebGLRenderer({ antialias: true });
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.setPixelRatio(window.devicePixelRatio);
-        container.appendChild(renderer.domElement);
-
-        raycaster = new THREE_LIB.Raycaster();
-        mouse = new THREE_LIB.Vector2();
-
-        const textureLoader = new THREE_LIB.TextureLoader();
-        textureLoader.load(imagePath, setupSphere, undefined, err => console.error(err));
-
-        controls = new OrbitControls_LIB(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.95;
-        controls.screenSpacePanning = false;
-        controls.minDistance = 1;
-        controls.maxDistance = 10;
-        controls.minPolarAngle = Math.PI / 4;
-        controls.maxPolarAngle = (Math.PI * 3) / 4;
-
-        container.addEventListener('click', onMouseClick, false);
-        window.addEventListener('resize', onResize);
-        animate();
-    }
-
-    function setupSphere(texture) {
-        const geometry = new THREE_LIB.SphereGeometry(1, 64, 64);
-        const material = new THREE_LIB.MeshBasicMaterial({ map: texture, side: THREE_LIB.BackSide });
-        sphereMesh = new THREE_LIB.Mesh(geometry, material);
+    new THREE.TextureLoader().load(imagePath, texture => {
+        if (destroyed) return texture.dispose();
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const geometry = new THREE.SphereGeometry(1, 64, 64);
+        geometry.scale(-1, 1, 1); // vue de l'intérieur sans effet miroir
+        sphereMesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: texture }));
         scene.add(sphereMesh);
-    }
+    }, undefined, err => console.error(err));
 
-    // === CRÉER UN RECTANGLE 3D POUR UN HOTSPOT ===
     function createHotspotPlane(hs) {
-        const { zone } = hs;
-        const points = [
-            new THREE_LIB.Vector3(zone.point1.x, zone.point1.y, zone.point1.z),
-            new THREE_LIB.Vector3(zone.point2.x, zone.point2.y, zone.point2.z),
-            new THREE_LIB.Vector3(zone.point3.x, zone.point3.y, zone.point3.z),
-            new THREE_LIB.Vector3(zone.point4.x, zone.point4.y, zone.point4.z)
-        ];
-
-        // Créer un quad manuel avec 2 triangles
-        const geometry = new THREE_LIB.BufferGeometry();
-        const positions = new Float32Array([
-            points[0].x, points[0].y, points[0].z,
-            points[1].x, points[1].y, points[1].z,
-            points[2].x, points[2].y, points[2].z,
-
-            points[0].x, points[0].y, points[0].z,
-            points[2].x, points[2].y, points[2].z,
-            points[3].x, points[3].y, points[3].z
-        ]);
-        geometry.setAttribute('position', new THREE_LIB.BufferAttribute(positions, 3));
-
-        const material = new THREE_LIB.MeshBasicMaterial({
-            color: 0x000000,
+        const [a, b, c, d] = corners(hs);
+        const geometry = new THREE.BufferGeometry().setFromPoints([a, b, c, a, c, d]);
+        const material = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
             transparent: true,
-            opacity: 0.5,
-            side: THREE_LIB.DoubleSide,
+            opacity: 0.18, // assez visible pour être repéré sans survol
+            side: THREE.DoubleSide,
             depthWrite: false
         });
-
-        const mesh = new THREE_LIB.Mesh(geometry, material);
-        mesh.userData = { type: 'hotspot', hotspot: hs };
-
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.userData.hotspot = hs;
         return mesh;
     }
 
-    // === FONCTION PUBLIQUE : MET À JOUR LES HOTSPOTS ===
-    function updateHotspots(hotspotsList, debug = false, onPointClickCb = null) {
-        onPointClickCallback = onPointClickCb;
-        currentHotspots = hotspotsList;
+    function corners({ zone }) {
+        return [zone.point1, zone.point2, zone.point3, zone.point4]
+            .map(p => new THREE.Vector3(p.x, p.y, p.z));
+    }
 
-        // Nettoyer
-        hotspotPlanes.forEach(p => scene.remove(p));
-        hotspotPlanes = [];
-
-        // Créer
-        hotspotsList.forEach(hs => {
-            const plane = createHotspotPlane(hs);
-            scene.add(plane);
-            hotspotPlanes.push(plane);
-        });
-
-        // Debug
-        if (debug && !debugGroup) {
-            debugGroup = new THREE_LIB.Group();
-            scene.add(debugGroup);
-
-            hotspotsList.forEach(hs => {
-                const pts = [hs.zone.point1, hs.zone.point2, hs.zone.point3, hs.zone.point4];
-                pts.forEach(p => {
-                    const g = new THREE_LIB.SphereGeometry(0.01, 16, 16);
-                    const m = new THREE_LIB.MeshBasicMaterial({ color: 0xff0000 });
-                    const mesh = new THREE_LIB.Mesh(g, m);
-                    mesh.position.set(p.x, p.y, p.z);
-                    debugGroup.add(mesh);
-                });
-
-                const lineGeom = new THREE_LIB.BufferGeometry().setFromPoints(
-                    pts.concat([pts[0]]).map(p => new THREE_LIB.Vector3(p.x, p.y, p.z))
-                );
-                const lineMat = new THREE_LIB.LineBasicMaterial({ color: 0x00ff00 });
-                const line = new THREE_LIB.Line(lineGeom, lineMat);
-                debugGroup.add(line);
-            });
+    // debug : contour des zones, et coordonnées des clics dans la console
+    function setHotspots(hotspots, isDebug = false) {
+        debug = isDebug;
+        hotspotPlanes = hotspots.map(createHotspotPlane);
+        scene.add(...hotspotPlanes);
+        if (!debug) return;
+        for (const hs of hotspots) {
+            const outline = new THREE.BufferGeometry().setFromPoints(corners(hs));
+            scene.add(new THREE.LineLoop(outline, new THREE.LineBasicMaterial({ color: 0x00ff00 })));
         }
     }
 
-    // === GESTION DU CLIC ===
-    function onMouseClick(event) {
+    function hotspotAt(event) {
         const rect = container.getBoundingClientRect();
         mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(mouse, camera);
+        return raycaster.intersectObjects(hotspotPlanes)[0]?.object.userData.hotspot;
+    }
 
-        // 1. Intersection avec les hotspots 3D
-        const hotspotIntersects = raycaster.intersectObjects(hotspotPlanes);
-        if (hotspotIntersects.length > 0) {
-            const hit = hotspotIntersects[0];
-            const hs = hit.object.userData.hotspot; // ✅ Correction : .hotspot, pas .hotspotData
+    function onPointerDown(event) {
+        downX = event.clientX;
+        downY = event.clientY;
+    }
 
-            if (hs && hs.label) {
-                console.log(`✅ HOTSPOT CLIQUÉ : "${hs.label}"`);
-                if (onNavigate && typeof onNavigate === 'function') {
-                    onNavigate(hs.destination);
-                }
-            } else {
-                console.warn("Hotspot invalide : hs.label manquant", hs);
-            }
+    function onPointerMove(event) {
+        const hs = hotspotAt(event);
+        container.style.cursor = hs ? 'pointer' : 'grab';
+        container.title = hs ? hs.label : '';
+    }
+
+    function onClick(event) {
+        // un glissé pour tourner la vue n'est pas un clic
+        if (Math.hypot(event.clientX - downX, event.clientY - downY) > 10) return;
+        const hs = hotspotAt(event);
+        if (hs) return onNavigate(hs.destination);
+        if (debug && sphereMesh) console.log('Point cliqué :', raycaster.intersectObject(sphereMesh)[0]?.point);
+    }
+
+    function zoom(delta) {
+        camera.fov = THREE.MathUtils.clamp(camera.fov + delta, 30, 90);
+        camera.updateProjectionMatrix();
+    }
+
+    function onWheel(event) {
+        zoom(event.deltaY * 0.05);
+    }
+
+    // pincement à deux doigts
+    function onTouch(event) {
+        if (event.touches.length !== 2) {
+            pinch = 0;
             return;
         }
-
-        // 2. Intersection avec la sphère
-        const sphereIntersects = raycaster.intersectObject(sphereMesh);
-        if (sphereIntersects.length > 0) {
-            const point3D = sphereIntersects[0].point;
-            const pos = camera.position.clone();
-            const radius = pos.length();
-            const phi = Math.acos(pos.y / radius);
-            const theta = Math.atan2(pos.z, pos.x);
-
-            const clickData = {
-                x: point3D.x, y: point3D.y, z: point3D.z,
-                cameraTheta: theta, cameraPhi: phi, cameraRadius: radius,
-                isHotspot: false, hotspotId: null, hotspotLabel: null, hotspotDestination: null
-            };
-
-            if (onPointClickCallback && typeof onPointClickCallback === 'function') {
-                onPointClickCallback(clickData);
-            }
-        }
+        const [a, b] = event.touches;
+        const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        if (pinch) zoom((pinch - distance) * 0.15);
+        pinch = distance;
     }
 
     function onResize() {
         camera.aspect = container.clientWidth / container.clientHeight;
+        camera.fov = fitFov();
         camera.updateProjectionMatrix();
         renderer.setSize(container.clientWidth, container.clientHeight);
     }
 
+    const listeners = [
+        [container, 'click', onClick],
+        [container, 'pointerdown', onPointerDown],
+        [container, 'pointermove', onPointerMove],
+        [container, 'wheel', onWheel],
+        [container, 'touchmove', onTouch],
+        [container, 'touchend', onTouch],
+        [window, 'resize', onResize]
+    ];
+    listeners.forEach(([target, type, fn]) => target.addEventListener(type, fn, { passive: true }));
+
     function animate() {
-        requestAnimationFrame(animate);
+        frameId = requestAnimationFrame(animate);
         controls.update();
         renderer.render(scene, camera);
     }
+    animate();
 
-    // --- Fonction publique pour caméra ---
     function setInitialRotation(theta, phi) {
-        camera.position.set(0, 0, 0);
-        const r = 1;
-        const x = r * Math.sin(phi) * Math.cos(theta);
-        const y = r * Math.cos(phi);
-        const z = r * Math.sin(phi) * Math.sin(theta);
-        camera.position.set(x, y, z);
-        camera.lookAt(0, 0, 0);
+        camera.position.setFromSphericalCoords(0.01, phi, Math.PI / 2 - theta);
         controls.update();
     }
 
-    init();
-    return { updateHotspots, setInitialRotation };
+    function destroy() {
+        destroyed = true;
+        cancelAnimationFrame(frameId);
+        listeners.forEach(([target, type, fn]) => target.removeEventListener(type, fn));
+        controls.dispose();
+        sphereMesh?.material.map.dispose();
+        scene.traverse(obj => {
+            obj.geometry?.dispose();
+            obj.material?.dispose();
+        });
+        renderer.dispose();
+        renderer.forceContextLoss(); // le navigateur limite le nombre de contextes WebGL
+        renderer.domElement.remove();
+        container.title = '';
+        container.style.cursor = '';
+    }
+
+    return { setHotspots, setInitialRotation, destroy };
 }

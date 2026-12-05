@@ -1,27 +1,834 @@
 {
   "./assets/facade_maison.png": {
     "label": "Façade de la maison",
-    "debug": true,
-    "initialRotation": { "theta": 2.76, "phi": 1.32 },
+    "debug": false,
+    "initialRotation": {
+      "theta": 0.311,
+      "phi": 1.571
+    },
     "hotspots": [
       {
-        "id": "porte_entree",
+        "id": "h1",
         "zone": {
-          "point1": { "x": 0.5, "y": 0.75, "z": -0.42 },
-          "point2": { "x": 0.69,  "y": 0.70, "z": 0.106 },
-          "point3": { "x": 0.90,  "y": -0.40, "z": 0.13 },
-          "point4": { "x": 0.68, "y": -0.43, "z": -0.58 }
+          "point1": {
+            "x": -0.969,
+            "y": 0.225,
+            "z": -0.101
+          },
+          "point2": {
+            "x": -0.847,
+            "y": 0.225,
+            "z": -0.482
+          },
+          "point3": {
+            "x": -0.824,
+            "y": -0.317,
+            "z": -0.469
+          },
+          "point4": {
+            "x": -0.943,
+            "y": -0.317,
+            "z": -0.098
+          }
         },
         "label": "Porte d'entrée",
-        "destination": "./assets/porche.png"
+        "destination": "./assets/Entree.png"
       }
     ]
   },
   "./assets/porche.png": {
     "label": "Porche",
-    "debug": true,
-    "initialRotation": { "theta": 2.76, "phi": 1.32 },
+    "debug": false,
+    "initialRotation": {
+      "theta": 3.4,
+      "phi": 1.571
+    },
     "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.931,
+            "y": 0.362,
+            "z": 0.04
+          },
+          "point2": {
+            "x": 0.829,
+            "y": 0.362,
+            "z": 0.426
+          },
+          "point3": {
+            "x": 0.557,
+            "y": -0.78,
+            "z": 0.286
+          },
+          "point4": {
+            "x": 0.625,
+            "y": -0.78,
+            "z": 0.027
+          }
+        },
+        "label": "Entrer",
+        "destination": "./assets/Couloir du bas.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": -0.887,
+            "y": -0.342,
+            "z": 0.31
+          },
+          "point2": {
+            "x": -0.867,
+            "y": -0.342,
+            "z": -0.363
+          },
+          "point3": {
+            "x": -0.638,
+            "y": -0.722,
+            "z": -0.267
+          },
+          "point4": {
+            "x": -0.653,
+            "y": -0.722,
+            "z": 0.228
+          }
+        },
+        "label": "Descendre à la cour",
+        "destination": "./assets/Cours.png"
+      }
+    ]
+  },
+  "./assets/Entree.png": {
+    "label": "Entrée",
+    "debug": false,
+    "initialRotation": {
+      "theta": -0.121,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.059,
+            "y": 0.643,
+            "z": -0.764
+          },
+          "point2": {
+            "x": 0.748,
+            "y": 0.643,
+            "z": -0.167
+          },
+          "point3": {
+            "x": 0.488,
+            "y": -0.866,
+            "z": -0.109
+          },
+          "point4": {
+            "x": 0.039,
+            "y": -0.866,
+            "z": -0.498
+          }
+        },
+        "label": "Sortir vers la façade",
+        "destination": "./assets/facade_maison.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": 0.605,
+            "y": 0.53,
+            "z": 0.594
+          },
+          "point2": {
+            "x": -0.051,
+            "y": 0.53,
+            "z": 0.847
+          },
+          "point3": {
+            "x": -0.034,
+            "y": -0.831,
+            "z": 0.555
+          },
+          "point4": {
+            "x": 0.396,
+            "y": -0.831,
+            "z": 0.389
+          }
+        },
+        "label": "Salle à manger",
+        "destination": "./assets/Salle a manger.png"
+      },
+      {
+        "id": "h3",
+        "zone": {
+          "point1": {
+            "x": -0.621,
+            "y": 0.35,
+            "z": -0.701
+          },
+          "point2": {
+            "x": -0.279,
+            "y": 0.35,
+            "z": -0.894
+          },
+          "point3": {
+            "x": -0.24,
+            "y": -0.591,
+            "z": -0.77
+          },
+          "point4": {
+            "x": -0.535,
+            "y": -0.591,
+            "z": -0.604
+          }
+        },
+        "label": "Couloir",
+        "destination": "./assets/Couloir du bas.png"
+      },
+      {
+        "id": "h4",
+        "zone": {
+          "point1": {
+            "x": -0.804,
+            "y": 0.519,
+            "z": 0.289
+          },
+          "point2": {
+            "x": -0.848,
+            "y": 0.519,
+            "z": -0.107
+          },
+          "point3": {
+            "x": -0.674,
+            "y": -0.626,
+            "z": -0.392
+          },
+          "point4": {
+            "x": -0.561,
+            "y": -0.626,
+            "z": 0.542
+          }
+        },
+        "label": "Monter à l'étage",
+        "destination": "./assets/Couloir du haut.png"
+      }
+    ]
+  },
+  "./assets/Cours.png": {
+    "label": "Cour",
+    "debug": false,
+    "initialRotation": {
+      "theta": 1.648,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": -0.257,
+            "y": 0.238,
+            "z": -0.937
+          },
+          "point2": {
+            "x": 0.545,
+            "y": 0.238,
+            "z": -0.804
+          },
+          "point3": {
+            "x": 0.388,
+            "y": -0.722,
+            "z": -0.572
+          },
+          "point4": {
+            "x": -0.183,
+            "y": -0.722,
+            "z": -0.667
+          }
+        },
+        "label": "Monter sur le porche",
+        "destination": "./assets/porche.png"
+      }
+    ]
+  },
+  "./assets/Salle a manger.png": {
+    "label": "Salle à manger",
+    "debug": false,
+    "initialRotation": {
+      "theta": 1.864,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.066,
+            "y": 0.301,
+            "z": -0.951
+          },
+          "point2": {
+            "x": 0.479,
+            "y": 0.301,
+            "z": -0.825
+          },
+          "point3": {
+            "x": 0.385,
+            "y": -0.643,
+            "z": -0.662
+          },
+          "point4": {
+            "x": 0.053,
+            "y": -0.643,
+            "z": -0.764
+          }
+        },
+        "label": "Entrée",
+        "destination": "./assets/Entree.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": 0.87,
+            "y": 0.321,
+            "z": -0.374
+          },
+          "point2": {
+            "x": 0.934,
+            "y": 0.321,
+            "z": -0.155
+          },
+          "point3": {
+            "x": 0.566,
+            "y": -0.819,
+            "z": -0.094
+          },
+          "point4": {
+            "x": 0.527,
+            "y": -0.819,
+            "z": -0.226
+          }
+        },
+        "label": "Cuisine",
+        "destination": "./assets/Cuisine.png"
+      }
+    ]
+  },
+  "./assets/Cuisine.png": {
+    "label": "Cuisine",
+    "debug": false,
+    "initialRotation": {
+      "theta": 1.946,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.668,
+            "y": 0.239,
+            "z": 0.705
+          },
+          "point2": {
+            "x": 0.409,
+            "y": 0.239,
+            "z": 0.881
+          },
+          "point3": {
+            "x": 0.33,
+            "y": -0.622,
+            "z": 0.71
+          },
+          "point4": {
+            "x": 0.539,
+            "y": -0.622,
+            "z": 0.569
+          }
+        },
+        "label": "Salle à manger",
+        "destination": "./assets/Salle a manger.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": 0.175,
+            "y": 0.199,
+            "z": -0.964
+          },
+          "point2": {
+            "x": 0.492,
+            "y": 0.199,
+            "z": -0.848
+          },
+          "point3": {
+            "x": 0.403,
+            "y": -0.596,
+            "z": -0.695
+          },
+          "point4": {
+            "x": 0.143,
+            "y": -0.596,
+            "z": -0.79
+          }
+        },
+        "label": "Couloir",
+        "destination": "./assets/Couloir du bas.png"
+      }
+    ]
+  },
+  "./assets/Couloir du bas.png": {
+    "label": "Couloir du bas",
+    "debug": false,
+    "initialRotation": {
+      "theta": 1.745,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.205,
+            "y": 0.391,
+            "z": 0.897
+          },
+          "point2": {
+            "x": -0.367,
+            "y": 0.391,
+            "z": 0.844
+          },
+          "point3": {
+            "x": -0.259,
+            "y": -0.76,
+            "z": 0.596
+          },
+          "point4": {
+            "x": 0.145,
+            "y": -0.76,
+            "z": 0.633
+          }
+        },
+        "label": "Cuisine",
+        "destination": "./assets/Cuisine.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": -0.103,
+            "y": 0.391,
+            "z": -0.915
+          },
+          "point2": {
+            "x": 0.407,
+            "y": 0.391,
+            "z": -0.826
+          },
+          "point3": {
+            "x": 0.312,
+            "y": -0.707,
+            "z": -0.634
+          },
+          "point4": {
+            "x": -0.079,
+            "y": -0.707,
+            "z": -0.703
+          }
+        },
+        "label": "Salon",
+        "destination": "./assets/Salon.png"
+      },
+      {
+        "id": "h3",
+        "zone": {
+          "point1": {
+            "x": 0.877,
+            "y": 0.462,
+            "z": -0.133
+          },
+          "point2": {
+            "x": 0.719,
+            "y": 0.462,
+            "z": 0.52
+          },
+          "point3": {
+            "x": 0.405,
+            "y": -0.866,
+            "z": 0.293
+          },
+          "point4": {
+            "x": 0.494,
+            "y": -0.866,
+            "z": -0.075
+          }
+        },
+        "label": "Sortir sur le porche",
+        "destination": "./assets/porche.png"
+      }
+    ]
+  },
+  "./assets/Salon.png": {
+    "label": "Salon",
+    "debug": false,
+    "initialRotation": {
+      "theta": 1.634,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.265,
+            "y": 0.238,
+            "z": 0.935
+          },
+          "point2": {
+            "x": -0.017,
+            "y": 0.238,
+            "z": 0.971
+          },
+          "point3": {
+            "x": -0.016,
+            "y": -0.423,
+            "z": 0.906
+          },
+          "point4": {
+            "x": 0.247,
+            "y": -0.423,
+            "z": 0.872
+          }
+        },
+        "label": "Cuisine",
+        "destination": "./assets/Cuisine.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": -0.139,
+            "y": 0.301,
+            "z": -0.943
+          },
+          "point2": {
+            "x": 0.256,
+            "y": 0.301,
+            "z": -0.919
+          },
+          "point3": {
+            "x": 0.217,
+            "y": -0.591,
+            "z": -0.777
+          },
+          "point4": {
+            "x": -0.118,
+            "y": -0.591,
+            "z": -0.798
+          }
+        },
+        "label": "Couloir",
+        "destination": "./assets/Couloir du bas.png"
+      }
+    ]
+  },
+  "./assets/Couloir du haut.png": {
+    "label": "Couloir du haut",
+    "debug": false,
+    "initialRotation": {
+      "theta": 0.009,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": -0.801,
+            "y": -0.442,
+            "z": 0.403
+          },
+          "point2": {
+            "x": -0.775,
+            "y": -0.442,
+            "z": -0.451
+          },
+          "point3": {
+            "x": -0.496,
+            "y": -0.819,
+            "z": -0.288
+          },
+          "point4": {
+            "x": -0.512,
+            "y": -0.819,
+            "z": 0.258
+          }
+        },
+        "label": "Descendre",
+        "destination": "./assets/Entree.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": 0.23,
+            "y": 0.28,
+            "z": 0.932
+          },
+          "point2": {
+            "x": -0.058,
+            "y": 0.28,
+            "z": 0.958
+          },
+          "point3": {
+            "x": -0.056,
+            "y": -0.375,
+            "z": 0.925
+          },
+          "point4": {
+            "x": 0.222,
+            "y": -0.375,
+            "z": 0.9
+          }
+        },
+        "label": "Chambre 1",
+        "destination": "./assets/Chambre 1.png"
+      },
+      {
+        "id": "h3",
+        "zone": {
+          "point1": {
+            "x": 0.076,
+            "y": 0.225,
+            "z": -0.971
+          },
+          "point2": {
+            "x": 0.27,
+            "y": 0.225,
+            "z": -0.936
+          },
+          "point3": {
+            "x": 0.267,
+            "y": -0.267,
+            "z": -0.926
+          },
+          "point4": {
+            "x": 0.075,
+            "y": -0.267,
+            "z": -0.961
+          }
+        },
+        "label": "Chambre 2",
+        "destination": "./assets/Chambre 2.png"
+      },
+      {
+        "id": "h4",
+        "zone": {
+          "point1": {
+            "x": -0.193,
+            "y": 0.391,
+            "z": 0.9
+          },
+          "point2": {
+            "x": -0.293,
+            "y": 0.391,
+            "z": 0.873
+          },
+          "point3": {
+            "x": -0.288,
+            "y": -0.423,
+            "z": 0.859
+          },
+          "point4": {
+            "x": -0.19,
+            "y": -0.423,
+            "z": 0.886
+          }
+        },
+        "label": "Salle de bain",
+        "destination": "./assets/Salle de bain chambre 2.png"
+      }
+    ]
+  },
+  "./assets/Chambre 1.png": {
+    "label": "Chambre 1",
+    "debug": false,
+    "initialRotation": {
+      "theta": 4.756,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.109,
+            "y": 0.225,
+            "z": 0.968
+          },
+          "point2": {
+            "x": -0.192,
+            "y": 0.225,
+            "z": 0.955
+          },
+          "point3": {
+            "x": -0.181,
+            "y": -0.403,
+            "z": 0.897
+          },
+          "point4": {
+            "x": 0.102,
+            "y": -0.403,
+            "z": 0.91
+          }
+        },
+        "label": "Couloir",
+        "destination": "./assets/Couloir du haut.png"
+      },
+      {
+        "id": "h2",
+        "zone": {
+          "point1": {
+            "x": -0.831,
+            "y": 0.292,
+            "z": -0.473
+          },
+          "point2": {
+            "x": -0.719,
+            "y": 0.292,
+            "z": -0.631
+          },
+          "point3": {
+            "x": -0.706,
+            "y": -0.342,
+            "z": -0.62
+          },
+          "point4": {
+            "x": -0.816,
+            "y": -0.342,
+            "z": -0.465
+          }
+        },
+        "label": "Salle de bain",
+        "destination": "./assets/Salle de bain chambre 1.png"
+      }
+    ]
+  },
+  "./assets/Chambre 2.png": {
+    "label": "Chambre 2",
+    "debug": false,
+    "initialRotation": {
+      "theta": 2.043,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.285,
+            "y": 0.391,
+            "z": -0.875
+          },
+          "point2": {
+            "x": 0.542,
+            "y": 0.391,
+            "z": -0.744
+          },
+          "point3": {
+            "x": 0.525,
+            "y": -0.454,
+            "z": -0.72
+          },
+          "point4": {
+            "x": 0.276,
+            "y": -0.454,
+            "z": -0.847
+          }
+        },
+        "label": "Couloir",
+        "destination": "./assets/Couloir du haut.png"
+      }
+    ]
+  },
+  "./assets/Salle de bain chambre 1.png": {
+    "label": "Salle de bain chambre 1",
+    "debug": false,
+    "initialRotation": {
+      "theta": 4.667,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": 0.332,
+            "y": 0.626,
+            "z": 0.706
+          },
+          "point2": {
+            "x": -0.267,
+            "y": 0.626,
+            "z": 0.733
+          },
+          "point3": {
+            "x": -0.229,
+            "y": -0.743,
+            "z": 0.629
+          },
+          "point4": {
+            "x": 0.285,
+            "y": -0.743,
+            "z": 0.605
+          }
+        },
+        "label": "Retour à la chambre",
+        "destination": "./assets/Chambre 1.png"
+      }
+    ]
+  },
+  "./assets/Salle de bain chambre 2.png": {
+    "label": "Salle de bain chambre 2",
+    "debug": false,
+    "initialRotation": {
+      "theta": 1.174,
+      "phi": 1.571
+    },
+    "hotspots": [
+      {
+        "id": "h1",
+        "zone": {
+          "point1": {
+            "x": -0.547,
+            "y": 0.462,
+            "z": -0.698
+          },
+          "point2": {
+            "x": -0.115,
+            "y": 0.462,
+            "z": -0.88
+          },
+          "point3": {
+            "x": -0.096,
+            "y": -0.669,
+            "z": -0.737
+          },
+          "point4": {
+            "x": -0.458,
+            "y": -0.669,
+            "z": -0.585
+          }
+        },
+        "label": "Retour au couloir",
+        "destination": "./assets/Couloir du haut.png"
+      }
     ]
   }
 }

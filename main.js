@@ -6,58 +6,30 @@ import { initViewer } from './js/viewer.js';
 
 fetch('./data/house.json')
     .then(res => res.json())
-    .then(SceneData => {
+    .then(scenes => {
         const container = document.getElementById('container3D');
-        if (!container) return console.error("Conteneur #container3D introuvable");
-
-        let currentImage = Object.keys(SceneData)[0];
         let viewer = null;
 
-        function loadScene(imagePath) {
-            const sceneConfig = SceneData[imagePath];
-            if (!sceneConfig) {
-                console.error("Scène non trouvée :", imagePath);
-                return;
-            }
+        function loadScene(imagePath, from) {
+            const config = scenes[imagePath];
+            if (!config) return console.error("Scène non trouvée :", imagePath);
 
-            if (viewer) {
-                // Nettoyage optionnel (non implémenté ici, mais safe)
-            }
+            viewer?.destroy();
+            viewer = initViewer(container, imagePath, THREE, OrbitControls, dest => loadScene(dest, imagePath));
+            viewer.setHotspots(config.hotspots ?? [], config.debug);
 
-            viewer = initViewer(container, imagePath, THREE, OrbitControls, (dest) => {
-                if (SceneData[dest]) {
-                    console.log("Navigation vers :", dest);
-                    currentImage = dest;
-                    loadScene(dest);
-                } else {
-                    console.warn("Scène de destination non trouvée :", dest);
-                }
-            });
-
-            // Mettre à jour les hotspots (en 3D)
-            if (sceneConfig.hotspots) {
-                const handlePointClick = (clickData) => {
-                    console.log("Clic sur la sphère (hors hotspot) :", clickData);
-                };
-
-                viewer.updateHotspots(
-                    sceneConfig.hotspots,
-                    sceneConfig.debug || false,
-                    handlePointClick,
-                    SceneData,
-                    imagePath
-                );
-            }
-
-            // Rotation initiale
-            if (sceneConfig.initialRotation) {
-                viewer.setInitialRotation(
-                    sceneConfig.initialRotation.theta,
-                    sceneConfig.initialRotation.phi
-                );
+            // on arrive dos au passage qui ramène d'où l'on vient
+            const back = config.hotspots?.find(h => h.destination === from);
+            if (back) {
+                const points = Object.values(back.zone);
+                const sum = axis => points.reduce((total, p) => total + p[axis], 0);
+                // la caméra est du côté du passage, donc elle regarde à l'opposé
+                viewer.setInitialRotation(Math.atan2(sum('z'), sum('x')), Math.PI / 2);
+            } else if (config.initialRotation) {
+                viewer.setInitialRotation(config.initialRotation.theta, config.initialRotation.phi);
             }
         }
 
-        loadScene(currentImage);
+        loadScene(Object.keys(scenes)[0]);
     })
     .catch(err => console.error("Erreur chargement house.json :", err));
